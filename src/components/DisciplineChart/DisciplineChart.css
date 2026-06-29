@@ -1,0 +1,178 @@
+.discipline-chart {
+  padding: var(--space-3xl) 0;
+}
+
+.discipline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+/* Stacked bar chart */
+.discipline-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.discipline-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.discipline-bar-league {
+  min-width: 140px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.discipline-bar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.discipline-bar-track {
+  flex: 1;
+  display: flex;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.discipline-bar-yellow {
+  height: 100%;
+  background: linear-gradient(90deg, #ffcc02, #ffdb4d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.7);
+  transition: width 0.6s var(--ease-out);
+  animation: barGrow 0.8s var(--ease-out) both;
+  min-width: 0;
+}
+
+.discipline-bar-red {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4444, #ff6b6b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  transition: width 0.6s var(--ease-out);
+  animation: barGrow 0.8s var(--ease-out) both;
+  min-width: 0;
+}
+
+.discipline-bar-count {
+  min-width: 40px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Red card players */
+.discipline-red-cards {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  backdrop-filter: blur(12px);
+}
+
+.discipline-red-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.red-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.red-card-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 68, 68, 0.06);
+  border: 1px solid rgba(255, 68, 68, 0.12);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+}
+
+.red-card-item:hover {
+  background: rgba(255, 68, 68, 0.1);
+  border-color: rgba(255, 68, 68, 0.2);
+}
+
+.red-card-icon {
+  font-size: 1.2rem;
+}
+
+.red-card-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.red-card-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Legend */
+.discipline-legend {
+  display: flex;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.discipline-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.legend-color.yellow { background: #ffcc02; }
+.legend-color.red { background: #ff4444; }
+
+@media (max-width: 900px) {
+  .discipline-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .discipline-bar-league {
+    min-width: 100px;
+    font-size: 0.78rem;
+  }
+}
